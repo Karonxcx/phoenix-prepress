@@ -55,13 +55,17 @@ Conçu par **AMRANI Hani** — Gratuit & Illimité.
 ```text
 phoenix-prepress/
 ├── CSXS/
-│   └── manifest.xml       # Manifeste CEP 7.0 (Illustrator v22.0+, CSXS 9.0+)
+│   └── manifest.xml                         # Manifeste CEP 7.0 (Illustrator v22.0+, CSXS 9.0+)
 ├── icons/
-│   ├── icon_dark.png      # Icône du panneau (thème sombre)
-│   └── icon_light.png     # Icône du panneau (thème clair)
+│   ├── icon_dark.png                        # Icône du panneau (thème sombre)
+│   └── icon_light.png                       # Icône du panneau (thème clair)
 ├── jsx/
-│   └── hostscript.jsx     # Moteur ExtendScript (ES3) : PHX_getState & PHX_runJob
-└── index.html             # Interface du panneau CEP (HTML/CSS/JS)
+│   └── hostscript.jsx                       # Moteur ExtendScript (ES3) : PHX_getState & PHX_runJob
+├── macos/
+│   ├── Installer Phoenix Prepress.command   # Installeur automatique macOS (Apple Silicon & Intel)
+│   ├── Desinstaller Phoenix Prepress.command# Désinstalleur macOS
+│   └── LISEZ-MOI_MAC.txt                    # Guide d'installation macOS
+└── index.html                               # Interface du panneau CEP (HTML/CSS/JS)
 ```
 
 ---
@@ -69,32 +73,49 @@ phoenix-prepress/
 ## Compatibilité
 
 - **Adobe Illustrator** CC 2018 et supérieur (`v22.0+`, runtime `CSXS 9.0+`).
-- **Windows** (et compatible **macOS** en installation manuelle CEP).
+- **Windows** (`Phoenix_Prepress_Setup_Win.exe`) et **macOS** Apple Silicon & Intel (`Phoenix_Prepress_Setup_Mac.zip`).
 
 ---
 
-## Installation manuelle
+## Installation
 
-### Windows
-1. Copier le contenu de ce dépôt dans :
+### Windows (installeur automatique)
+1. Téléchargez et lancez **`Phoenix_Prepress_Setup_Win.exe`** depuis la page [Releases](https://github.com/Karonxcx/phoenix-prepress/releases/latest).
+2. Redémarrez **Adobe Illustrator**.
+3. Ouvrez **Fenêtre > Extensions (héritées) > Phoenix Prepress**.
+
+### macOS (installeur automatique)
+1. Téléchargez et décompressez **`Phoenix_Prepress_Setup_Mac.zip`** depuis la page [Releases](https://github.com/Karonxcx/phoenix-prepress/releases/latest).
+2. Faites un **clic droit > Ouvrir** sur **`Installer Phoenix Prepress.command`** (ou lancez-le depuis le Terminal ; utilisez `--system` pour une installation système dans `/Library/...`).
+   - Le script copie l'extension dans `~/Library/Application Support/Adobe/CEP/extensions/com.amranihani.phoenixprepress`, retire l'attribut de quarantaine macOS, active `PlayerDebugMode` pour `CSXS.8` à `CSXS.16` et rafraîchit `cfprefsd`.
+3. Quittez complètement **Adobe Illustrator** (`Cmd + Q`) puis relancez-le.
+4. Ouvrez **Fenêtre > Extensions (héritées) > Phoenix Prepress**.
+
+*(Pour désinstaller sur macOS, faites un clic droit > Ouvrir sur `Desinstaller Phoenix Prepress.command`.)*
+
+### Installation manuelle (avancé)
+
+#### Windows
+1. Copier `index.html`, `CSXS/`, `icons/` et `jsx/` dans :
    ```text
    C:\Program Files (x86)\Common Files\Adobe\CEP\extensions\com.amranihani.phoenixprepress
    ```
 2. Activer le mode debug CEP dans le Registre Windows (clé `PlayerDebugMode` de type `REG_SZ` avec la valeur `1` dans `HKEY_CURRENT_USER\Software\Adobe\CSXS.8` jusqu'à `CSXS.15`).
-3. Redémarrer **Adobe Illustrator**.
-4. Ouvrir le panneau via : **Fenêtre > Extensions (héritées) > Phoenix Prepress**.
+3. Redémarrer **Adobe Illustrator** → **Fenêtre > Extensions (héritées) > Phoenix Prepress**.
 
-### macOS
-1. Copier le dossier du dépôt dans :
+#### macOS
+1. Copier `index.html`, `CSXS/`, `icons/` et `jsx/` dans :
    ```text
    ~/Library/Application Support/Adobe/CEP/extensions/com.amranihani.phoenixprepress
    ```
-2. Activer le mode debug CEP dans le Terminal (adapter le numéro `CSXS` selon votre version d'Illustrator, ex. `CSXS.11`, `CSXS.12`) :
+2. Activer le mode debug CEP dans le Terminal :
    ```bash
-   defaults write com.adobe.CSXS.11 PlayerDebugMode 1
-   defaults write com.adobe.CSXS.12 PlayerDebugMode 1
+   for v in 8 9 10 11 12 13 14 15 16; do
+     defaults write com.adobe.CSXS.$v PlayerDebugMode -string "1"
+   done
+   killall cfprefsd
    ```
-3. Redémarrer **Adobe Illustrator** et ouvrir **Fenêtre > Extensions (héritées) > Phoenix Prepress**.
+3. Quitter et relancer **Adobe Illustrator** → **Fenêtre > Extensions (héritées) > Phoenix Prepress**.
 
 ---
 

@@ -1,0 +1,33 @@
+============================================================
+  PHOENIX PREPRESS v3.0.0 — Installation macOS
+  Extension CEP pour Adobe Illustrator (Apple Silicon & Intel)
+  Concu par AMRANI Hani — Gratuit & Illimite
+============================================================
+
+INSTALLATION RAPIDE (RECOMMANDEE)
+---------------------------------
+1. Decompressez l'archive Phoenix_Prepress_Setup_Mac.zip.
+2. Faites un clic droit sur "Installer Phoenix Prepress.command"
+   puis cliquez sur "Ouvrir" (et confirmez "Ouvrir" si macOS affiche
+   un avertissement de securite Gatekeeper).
+   - Alternative via Terminal :
+     cd /chemin/vers/Phoenix_Prepress_Mac
+     xattr -dr com.apple.quarantine .
+     ./"Installer Phoenix Prepress.command"
+3. Quittez completement Adobe Illustrator (Cmd + Q) puis relancez-le.
+4. Ouvrez le panneau :
+   Fenetre > Extensions (heritagees) > Phoenix Prepress
+
+INSTALLATION POUR TOUS LES UTILISATEURS (OPTIONNEL)
+---------------------------------------------------
+Lancez dans le Terminal :
+  ./"Installer Phoenix Prepress.command" --system
+
+DESINSTALLATION
+---------------
+Faites un clic droit > Ouvrir sur "Desinstaller Phoenix Prepress.command".
+
+COMPATIBILITE
+-------------
+- macOS (Apple Silicon M1/M2/M3/M4 et Intel)
+- Adobe Illustrator CC 2018 et superieur (v22.0+, CSXS 9.0+)
