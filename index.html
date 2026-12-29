@@ -1,0 +1,533 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Phoenix Prepress</title>
+<style>
+  :root {
+    --control: #282830;
+    --hover: #32323c;
+    --field: #18181d;
+
+    --bg: #111114;
+    --bar: #18181d;
+    --panel: #1e1e24;
+    --red: #e50914;
+    --red-dark: #b00a12;
+    --red-bright: #e50914;
+    --ember: #ff6a2b;
+    --border: #2e2e38;
+    --text: #f4f4f6;
+    --muted: #a6a8b3;
+    --ok: #2ac26e;
+    --warn: #eea626;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+  html, body { height: 100%; background: var(--bg); color: var(--text); font-size: 12px; overflow: hidden; }
+  .app { display: flex; flex-direction: column; height: 100vh; }
+
+  /* Fiery Phoenix Header */
+  .header {
+    background: var(--bar);
+    border-bottom: 2px solid var(--red);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .logo-box {
+    width: 40px; height: 40px;
+    background: radial-gradient(circle at 50% 45%, #38090e 0%, #0b0b0f 100%);
+    border-radius: 9px;
+    border: 1.5px solid rgba(255, 80, 90, 0.7);
+    box-shadow: 0 0 12px rgba(255, 48, 62, 0.4);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .logo-box svg { width: 32px; height: 32px; }
+  .head-titles { flex: 1; min-width: 0; }
+  .head-titles h1 {
+    font-size: 14px; font-weight: 900; letter-spacing: 0.9px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.45);
+  }
+  .head-titles p { font-size: 10px; color: var(--muted); margin-top: 1px; }
+  .btn-refresh {
+    background: rgba(0,0,0,0.38); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 6px; padding: 5px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .btn-refresh:hover { background: rgba(0,0,0,0.6); border-color: #fff; }
+
+  /* Doc Info + Quick Presets */
+  .top-bar {
+    background: var(--bar);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 12px;
+    flex-shrink: 0;
+  }
+  .doc-meta {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    font-size: 11px; margin-bottom: 7px;
+  }
+  .doc-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 62%; }
+  .doc-badges { display: flex; gap: 6px; flex-shrink: 0; }
+  .badge { background: var(--control); padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; color: var(--muted); }
+  .badge.cmyk { color: var(--ok); background: rgba(56,214,107,0.12); }
+  .badge.rgb { color: var(--warn); background: rgba(255,168,51,0.14); }
+  .presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .preset-btn {
+    background: var(--control); color: var(--text); border: 1px solid var(--border);
+    border-radius: 5px; padding: 5px 4px; font-size: 10px; font-weight: 700; cursor: pointer;
+  }
+  .preset-btn:hover { border-color: var(--red-bright); background: var(--hover); color: var(--text); }
+
+  /* Scrollable Main Area */
+  .scroll-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .scroll-body::-webkit-scrollbar { width: 6px; }
+  .scroll-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 11px;
+  }
+  .card-title {
+    font-size: 10px; font-weight: 800; letter-spacing: 0.9px; color: var(--red-bright);
+    text-transform: uppercase; margin-bottom: 8px; border-bottom: 1px solid var(--border); padding-bottom: 4px;
+  }
+  .sub-lbl { font-size: 10px; font-weight: 700; color: var(--muted); margin: 6px 0 4px; text-transform: uppercase; }
+
+  .chk-row { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; cursor: pointer; }
+  .chk-row input[type="checkbox"], .chk-row input[type="radio"] { accent-color: var(--red-bright); cursor: pointer; }
+  .chk-row span { font-size: 11.5px; color: var(--text); }
+
+  .inline-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+  .inline-row label.txt { font-size: 11px; color: var(--muted); min-width: 68px; }
+  .field {
+    flex: 1; background: var(--field); color: #fff; border: 1px solid var(--border);
+    border-radius: 5px; padding: 5px 8px; font-size: 11.5px; outline: none; min-width: 60px;
+  }
+  .field:focus { border-color: var(--red-bright); }
+  .indent { margin-left: 16px; padding-left: 8px; border-left: 2px solid var(--border); margin-top: 6px; }
+  .disabled-block { opacity: 0.4; pointer-events: none; }
+
+  /* Result Toast */
+  .result-box {
+    display: none; padding: 8px 10px; border-radius: 6px; font-size: 11px;
+    white-space: pre-wrap; line-height: 1.4;
+  }
+  .result-box.ok { background: rgba(56,214,107,0.12); border: 1px solid var(--ok); color: #d8ffe5; }
+  .result-box.err { background: rgba(255,48,62,0.14); border: 1px solid var(--red-bright); color: #ffd8dc; }
+
+  /* Footer */
+  .footer {
+    background: var(--bar);
+    border-top: 2px solid var(--red);
+    padding: 9px 12px 10px;
+    flex-shrink: 0;
+  }
+  .foot-opts { display: flex; justify-content: space-between; margin-bottom: 8px; gap: 8px; }
+  .btn-run {
+    width: 100%;
+    background: linear-gradient(180deg, #eb1927 0%, #a30b16 100%);
+    color: #fff;
+    border: 1px solid var(--red-bright);
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(212, 18, 31, 0.35);
+  }
+  .btn-run:hover { background: linear-gradient(180deg, #ff2a38 0%, #bd0e1b 100%); }
+  .btn-run:disabled { opacity: 0.5; cursor: not-allowed; }
+  .foot-sig { text-align: center; font-size: 10px; color: var(--muted); margin-top: 6px; }
+  .foot-sig strong { color: var(--red-bright); }
+  body.light {
+    --bg: #f5f6f9; --bar: #f0f2f6; --panel: #ffffff; --control: #e6e9f0;
+    --hover: #dde0e9; --field: #ffffff; --border: #d4d8e2;
+    --text: #16171c; --muted: #4c505c; --red: #b00a12; --red-dark: #870912;
+    --red-bright: #b00a12; --ok: #157744; --warn: #946000;
+  }
+  body.light .btn-refresh { background: var(--control); color: var(--text); border-color: var(--border); }
+  body.light .btn-refresh:hover { background: var(--hover); }
+  .btn-theme { margin-right: 5px; }
+  .field { color: var(--text); }
+  .card-title { color: var(--red-bright); }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-box">
+      <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+        <path d="M116.0,124 C94.0,92 58.0,64 16.0,42 C32.0,78 60.0,106 94.0,128 C104.0,134 112.0,133 116.0,124 Z" fill="#ffffff"/>
+    <path d="M114.0,138 C82.0,116 46.0,95 18.0,84 C38.0,114 68.0,136 102.0,148 C110.0,150 115.0,146 114.0,138 Z" fill="#ffffff"/>
+    <path d="M116.0,154 C86.0,142 56.0,131 32.0,125 C50.0,150 78.0,164 108.0,168 C116.0,168 119.0,161 116.0,154 Z" fill="#ffffff"/>
+    <path d="M140.0,124 C162.0,92 198.0,64 240.0,42 C224.0,78 196.0,106 162.0,128 C152.0,134 144.0,133 140.0,124 Z" fill="#ffffff"/>
+    <path d="M142.0,138 C174.0,116 210.0,95 238.0,84 C218.0,114 188.0,136 154.0,148 C146.0,150 141.0,146 142.0,138 Z" fill="#ffffff"/>
+    <path d="M140.0,154 C170.0,142 200.0,131 224.0,125 C206.0,150 178.0,164 148.0,168 C140.0,168 137.0,161 140.0,154 Z" fill="#ffffff"/>
+    <path d="M128,72 C133,92 134,116 131,142 L128,178 L125,142 C122,116 123,92 128,72 Z" fill="#ffffff"/>
+    <path d="M120.0,172 C96.0,168 72.0,164 54.0,161 C70.0,182 94.0,193 116.0,189 C122.0,187 123.0,178 120.0,172 Z" fill="#ff2e3b"/>
+    <path d="M136.0,172 C160.0,168 184.0,164 202.0,161 C186.0,182 162.0,193 140.0,189 C134.0,187 133.0,178 136.0,172 Z" fill="#ff2e3b"/>
+    <path d="M128,44 C140,74 143,108 136,148 L128,218 L120,148 C113,108 116,74 128,44 Z" fill="#ff2e3b"/>
+      </svg>
+    </div>
+    <div class="head-titles">
+      <h1>PHOENIX PREPRESS</h1>
+      <p>v3.0 — Prepress &amp; Export Multi-Plans</p>
+    </div>
+    <button class="btn-refresh btn-theme" id="btnTheme" type="button" aria-label="Changer le thème">Clair</button>
+    <button class="btn-refresh" id="btnRefresh" title="Actualiser le document actif">&#8635; Sync</button>
+  </div>
+
+  <!-- Document Diagnostic + Quick Presets -->
+  <div class="top-bar">
+    <div class="doc-meta">
+      <div class="doc-name" id="docName">Aucun document ouvert</div>
+      <div class="doc-badges">
+        <span class="badge" id="docPlans">0 plan</span>
+        <span class="badge" id="docColor">--</span>
+      </div>
+    </div>
+    <div class="presets">
+      <button class="preset-btn" id="pFull">Complet</button>
+      <button class="preset-btn" id="pPrint">PDF Print</button>
+      <button class="preset-btn" id="pMaster">Maitre _imp</button>
+      <button class="preset-btn" id="pSplitAI">Plans .AI</button>
+    </div>
+  </div>
+
+  <!-- Scrollable Options -->
+  <div class="scroll-body">
+    <div class="result-box" id="resultBox"></div>
+
+    <!-- BLOC 1 -->
+    <div class="card">
+      <div class="card-title">1. Preparation &amp; Vectorisation</div>
+      <div class="sub-lbl">Calques &amp; Nettoyage</div>
+      <label class="chk-row"><input type="checkbox" id="chkDeleteHidden" checked><span>Supprimer les calques masques (et sous-calques)</span></label>
+      <label class="chk-row"><input type="checkbox" id="chkUnlock" checked><span>Deverrouiller les calques et objets visibles</span></label>
+      <label class="chk-row"><input type="checkbox" id="chkEmbed" checked><span>Incorporer toutes les images liees</span></label>
+      <label class="chk-row"><input type="checkbox" id="chkCleanUp" checked><span>Nettoyer points isoles &amp; blocs texte vides</span></label>
+
+      <div class="sub-lbl">Vectorisation individuelle</div>
+      <label class="chk-row"><input type="checkbox" id="chkOutlineText" checked><span>Vectoriser les textes</span></label>
+      <label class="chk-row"><input type="checkbox" id="chkOutlineStroke" checked><span>Vectoriser les contours (traces)</span></label>
+      <label class="chk-row"><input type="checkbox" id="chkExpandStyle" checked><span>Decomposer l'aspect (effets, formes)</span></label>
+    </div>
+
+    <!-- BLOC 2 -->
+    <div class="card" id="cardPDF">
+      <div class="card-title">2. Parametres PDF &amp; Fonds Perdus</div>
+      <div class="inline-row">
+        <label class="txt" for="ddPDFPreset">Preset PDF</label>
+        <select id="ddPDFPreset" class="field"></select>
+      </div>
+      <div class="inline-row">
+        <label class="txt" for="ddBleedMode">Fonds perdus</label>
+        <select id="ddBleedMode" class="field">
+          <option value="0" selected>Reglage du Preset PDF choisi</option>
+          <option value="1">Forcer un debord (+X mm)</option>
+          <option value="2">Aucun fond perdu (0 mm)</option>
+        </select>
+      </div>
+      <div class="inline-row" id="rowBleedMM" style="display:none;">
+        <label class="txt" for="txtBleedMM">Debord (mm)</label>
+        <input type="text" id="txtBleedMM" class="field" value="3" style="max-width:70px;">
+        <span style="color:var(--muted);font-size:11px;">mm (4 cotes)</span>
+      </div>
+      <div class="inline-row" style="margin-bottom:0;margin-top:4px;">
+        <label class="chk-row" style="margin:0;"><input type="checkbox" id="chkTrimMarks"><span>Traits de coupe</span></label>
+        <label class="chk-row" style="margin:0;"><input type="checkbox" id="chkRegMarks"><span>Reperes de montage</span></label>
+      </div>
+    </div>
+
+    <!-- BLOC 3 -->
+    <div class="card">
+      <div class="card-title">3. Fichier Maitre Global (_imp)</div>
+      <label class="chk-row"><input type="checkbox" id="chkSaveMaster" checked><span>Enregistrer une copie globale a cote de l'original</span></label>
+      <div class="indent" id="grpMaster">
+        <div class="inline-row">
+          <label class="txt" for="txtMasterSuffix">Suffixe</label>
+          <input type="text" id="txtMasterSuffix" class="field" value="_imp" style="max-width:110px;">
+        </div>
+        <div class="inline-row">
+          <label class="chk-row" style="margin:0;"><input type="checkbox" id="chkMasterAI" checked><span id="lblMasterExt">Illustrator (.ai)</span></label>
+          <label class="chk-row" style="margin:0;"><input type="checkbox" id="chkMasterPDF" checked><span>PDF Global</span></label>
+        </div>
+        <label class="chk-row" style="margin-bottom:0;"><input type="checkbox" id="chkMasterEdit" checked><span>Conserver edition Illustrator (PDF Global)</span></label>
+      </div>
+    </div>
+
+    <!-- BLOC 4 -->
+    <div class="card">
+      <div class="card-title" id="titleAB">4. Export par Plan de Travail</div>
+      <label class="chk-row"><input type="checkbox" id="chkExportAB" checked><span>Exporter les plans individuellement</span></label>
+      <div class="indent" id="grpAB">
+        <div class="inline-row">
+          <label class="chk-row" style="margin:0;"><input type="checkbox" id="chkABPDF" checked><span>PDF (Print)</span></label>
+          <label class="chk-row" style="margin:0;"><input type="checkbox" id="chkABAI"><span>Illustrator (.ai)</span></label>
+        </div>
+        <label class="chk-row"><input type="checkbox" id="chkSplitFolders"><span>Sous-dossiers separes (/PDF et /AI)</span></label>
+        <div class="inline-row">
+          <label class="txt" for="txtFolderName">Dossier</label>
+          <input type="text" id="txtFolderName" class="field" value="Projet_print">
+        </div>
+        <div class="inline-row">
+          <label class="chk-row" style="margin:0;"><input type="radio" name="abRangeMode" id="radAllAB" value="all" checked><span>Tous</span></label>
+          <label class="chk-row" style="margin:0;"><input type="radio" name="abRangeMode" id="radCustomAB" value="custom"><span>Plage :</span></label>
+          <input type="text" id="txtABRange" class="field" value="1-1" style="max-width:95px;" disabled>
+        </div>
+        <div class="inline-row" style="margin-bottom:0;">
+          <label class="txt" for="ddNaming">Nommage</label>
+          <select id="ddNaming" class="field">
+            <option value="0" selected>[NomDuPlan]</option>
+            <option value="1">[NomFichier]_[NomDuPlan]</option>
+            <option value="2">[01]_[NomDuPlan] (Numerote)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="foot-opts">
+      <label class="chk-row" style="margin:0;"><input type="checkbox" id="chkRestore"><span>Original intact</span></label>
+      <label class="chk-row" style="margin:0;"><input type="checkbox" id="chkOpenFolder" checked><span>Ouvrir dossier</span></label>
+    </div>
+    <button class="btn-run" id="btnRun">LANCER LE TRAITEMENT</button>
+    <div class="foot-sig"><strong>AMRANI Hani</strong></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var lastDocBase = "";
+  var light = false, jobRunning = false;
+  function setTheme(value) {
+    light = !!value;
+    document.body.classList.toggle("light", light);
+    document.getElementById("btnTheme").textContent = light ? "Sombre" : "Clair";
+    try { window.localStorage.setItem("phoenixPrepressTheme", light ? "light" : "dark"); } catch (e) {}
+  }
+  try { setTheme(window.localStorage.getItem("phoenixPrepressTheme") === "light"); }
+  catch (e) { setTheme(false); }
+  document.getElementById("btnTheme").addEventListener("click", function () { setTheme(!light); });
+
+  function evalJSX(scriptStr, cb) {
+    if (window.__adobe_cep__ && typeof window.__adobe_cep__.evalScript === "function") {
+      try { window.__adobe_cep__.evalScript(scriptStr, function (res) { if (cb) cb(res); }); }
+      catch (e) { if (cb) cb(null); }
+    } else if (cb) cb(null);
+  }
+
+  function $(id) { return document.getElementById(id); }
+
+  function showResult(isOk, text) {
+    var box = $("resultBox");
+    box.style.display = "block";
+    box.className = "result-box " + (isOk ? "ok" : "err");
+    box.textContent = text;
+  }
+
+  function refreshControls() {
+    $("grpMaster").classList.toggle("disabled-block", !$("chkSaveMaster").checked);
+    $("chkMasterEdit").disabled = !($("chkSaveMaster").checked && $("chkMasterPDF").checked);
+
+    $("grpAB").classList.toggle("disabled-block", !$("chkExportAB").checked);
+    var bothAB = $("chkExportAB").checked && $("chkABPDF").checked && $("chkABAI").checked;
+    $("chkSplitFolders").disabled = !bothAB;
+    if (!bothAB) $("chkSplitFolders").checked = false;
+
+    $("txtABRange").disabled = !($("chkExportAB").checked && $("radCustomAB").checked);
+
+    var anyPDF = ($("chkSaveMaster").checked && $("chkMasterPDF").checked) || ($("chkExportAB").checked && $("chkABPDF").checked);
+    $("cardPDF").classList.toggle("disabled-block", !anyPDF);
+    $("rowBleedMM").style.display = ($("ddBleedMode").value === "1") ? "flex" : "none";
+  }
+
+  function syncWithIllustrator() {
+    evalJSX("PHX_getState()", function (raw) {
+      try {
+        var data = JSON.parse(raw);
+        if (!data || !data.ok) {
+          $("btnRun").disabled = true;
+          showResult(false, "Impossible de communiquer avec Illustrator : " + (data ? data.error : "hôte indisponible."));
+          return;
+        }
+
+        var d = data.doc;
+        $("btnRun").disabled = jobRunning || !d.hasDoc;
+        if (d.hasDoc) {
+          $("docName").textContent = d.name;
+          $("docPlans").textContent = d.artboards + " plan(s)";
+          $("docColor").textContent = d.colorSpace;
+          $("docColor").className = "badge " + (d.isCMYK ? "cmyk" : "rgb");
+          $("lblMasterExt").textContent = "Illustrator (" + d.ext + ")";
+          $("titleAB").textContent = "4. Export par Plan de Travail (" + d.artboards + ")";
+          if (d.baseName && d.baseName !== lastDocBase) {
+            lastDocBase = d.baseName;
+            $("txtFolderName").value = d.baseName + "_print";
+            $("txtABRange").value = "1-" + d.artboards;
+          }
+        } else {
+          $("docName").textContent = "Aucun document ouvert";
+          $("docPlans").textContent = "0 plan";
+          $("docColor").textContent = "--";
+          $("docColor").className = "badge";
+        }
+
+        var dd = $("ddPDFPreset");
+        if (dd.options.length === 0 && data.pdfPresets && data.pdfPresets.length > 0) {
+          var defIdx = 0;
+          for (var i = 0; i < data.pdfPresets.length; i++) {
+            var opt = document.createElement("option");
+            opt.value = data.pdfPresets[i];
+            opt.textContent = data.pdfPresets[i];
+            dd.appendChild(opt);
+            var low = data.pdfPresets[i].toLowerCase();
+            if (low.indexOf("qualit") !== -1 || low.indexOf("high quality") !== -1) {
+              defIdx = i;
+            }
+          }
+          dd.selectedIndex = defIdx;
+        }
+      } catch (e) {
+        showResult(false, "Erreur de synchronisation : " + e.message);
+      }
+    });
+  }
+
+  ["chkSaveMaster", "chkMasterPDF", "chkExportAB", "chkABPDF", "chkABAI", "radAllAB", "radCustomAB", "ddBleedMode"].forEach(function (id) {
+    $(id).addEventListener("change", refreshControls);
+  });
+
+  $("btnRefresh").addEventListener("click", syncWithIllustrator);
+  window.addEventListener("focus", syncWithIllustrator);
+
+  // Quick Presets
+  $("pFull").addEventListener("click", function () {
+    $("chkDeleteHidden").checked = true; $("chkUnlock").checked = true; $("chkEmbed").checked = true; $("chkCleanUp").checked = true;
+    $("chkOutlineText").checked = true; $("chkOutlineStroke").checked = true; $("chkExpandStyle").checked = true;
+    $("chkSaveMaster").checked = true; $("chkMasterAI").checked = true; $("chkMasterPDF").checked = true;
+    $("chkExportAB").checked = true; $("chkABPDF").checked = true; $("chkABAI").checked = false;
+    $("chkRestore").checked = false;
+    refreshControls();
+  });
+
+  $("pPrint").addEventListener("click", function () {
+    $("chkDeleteHidden").checked = true; $("chkUnlock").checked = true; $("chkEmbed").checked = true; $("chkCleanUp").checked = true;
+    $("chkOutlineText").checked = true; $("chkOutlineStroke").checked = true; $("chkExpandStyle").checked = true;
+    $("chkSaveMaster").checked = false;
+    $("chkExportAB").checked = true; $("chkABPDF").checked = true; $("chkABAI").checked = false;
+    $("chkRestore").checked = true;
+    refreshControls();
+  });
+
+  $("pMaster").addEventListener("click", function () {
+    $("chkDeleteHidden").checked = true; $("chkUnlock").checked = true; $("chkEmbed").checked = true; $("chkCleanUp").checked = true;
+    $("chkOutlineText").checked = true; $("chkOutlineStroke").checked = true; $("chkExpandStyle").checked = true;
+    $("chkSaveMaster").checked = true; $("chkMasterAI").checked = true; $("chkMasterPDF").checked = true;
+    $("chkExportAB").checked = false;
+    $("chkRestore").checked = false;
+    refreshControls();
+  });
+
+  $("pSplitAI").addEventListener("click", function () {
+    $("chkDeleteHidden").checked = false; $("chkUnlock").checked = true; $("chkEmbed").checked = false; $("chkCleanUp").checked = false;
+    $("chkOutlineText").checked = false; $("chkOutlineStroke").checked = false; $("chkExpandStyle").checked = false;
+    $("chkSaveMaster").checked = false;
+    $("chkExportAB").checked = true; $("chkABPDF").checked = false; $("chkABAI").checked = true;
+    $("chkRestore").checked = true;
+    refreshControls();
+  });
+
+  // Run Phoenix Prepress Job
+  $("btnRun").addEventListener("click", function () {
+    if ($("chkSaveMaster").checked && !$("chkMasterAI").checked && !$("chkMasterPDF").checked) {
+      showResult(false, "Bloc 3 : Cochez au moins Illustrator ou PDF Global.");
+      return;
+    }
+    if ($("chkExportAB").checked && !$("chkABPDF").checked && !$("chkABAI").checked) {
+      showResult(false, "Bloc 4 : Cochez au moins PDF (Print) ou Illustrator (.ai).");
+      return;
+    }
+
+    var params = {
+      deleteHidden: $("chkDeleteHidden").checked ? "1" : "0",
+      unlock: $("chkUnlock").checked ? "1" : "0",
+      embed: $("chkEmbed").checked ? "1" : "0",
+      cleanUp: $("chkCleanUp").checked ? "1" : "0",
+      outlineText: $("chkOutlineText").checked ? "1" : "0",
+      outlineStroke: $("chkOutlineStroke").checked ? "1" : "0",
+      expandStyle: $("chkExpandStyle").checked ? "1" : "0",
+      pdfPreset: $("ddPDFPreset").value,
+      bleedMode: $("ddBleedMode").value,
+      bleedMM: $("txtBleedMM").value,
+      trimMarks: $("chkTrimMarks").checked ? "1" : "0",
+      regMarks: $("chkRegMarks").checked ? "1" : "0",
+      saveMaster: $("chkSaveMaster").checked ? "1" : "0",
+      masterSuffix: $("txtMasterSuffix").value,
+      masterAI: $("chkMasterAI").checked ? "1" : "0",
+      masterPDF: $("chkMasterPDF").checked ? "1" : "0",
+      masterEdit: $("chkMasterEdit").checked ? "1" : "0",
+      exportAB: $("chkExportAB").checked ? "1" : "0",
+      abPDF: $("chkABPDF").checked ? "1" : "0",
+      abAI: $("chkABAI").checked ? "1" : "0",
+      splitFolders: $("chkSplitFolders").checked ? "1" : "0",
+      folderName: $("txtFolderName").value,
+      rangeMode: $("radCustomAB").checked ? "custom" : "all",
+      abRange: $("txtABRange").value,
+      namingMode: $("ddNaming").value,
+      restoreOriginal: $("chkRestore").checked ? "1" : "0",
+      openFolder: $("chkOpenFolder").checked ? "1" : "0"
+    };
+
+    var encoded = Object.keys(params).map(function (k) {
+      return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]);
+    }).join("&");
+
+    jobRunning = true;
+    var btn = $("btnRun");
+    btn.disabled = true;
+    btn.textContent = "TRAITEMENT EN COURS...";
+    $("resultBox").style.display = "none";
+
+    var safeArg = encoded.replace(/\\/g, "\\\\").replace(/"/g, "\\\"");
+    evalJSX('PHX_runJob("' + safeArg + '")', function (raw) {
+      jobRunning = false;
+      btn.disabled = false;
+      btn.textContent = "LANCER LE TRAITEMENT";
+      try {
+        var res = JSON.parse(raw);
+        if (!res.ok) {
+          showResult(false, res.error || "Erreur inconnue.");
+        } else {
+          showResult(true, "Traitement termine avec succes !\n" + res.summary);
+          syncWithIllustrator();
+        }
+      } catch (e) {
+        showResult(false, "Reponse inattendue d'Illustrator : " + raw);
+      }
+    });
+  });
+
+  refreshControls();
+  syncWithIllustrator();
+})();
+</script>
+</body>
+</html>
