@@ -33,16 +33,16 @@
           <Menu>Phoenix Prepress</Menu>
           <Geometry>
             <Size>
-              <Width>405</Width>
-              <Height>690</Height>
+              <Width>340</Width>
+              <Height>540</Height>
             </Size>
             <MinSize>
-              <Width>350</Width>
-              <Height>520</Height>
+              <Width>240</Width>
+              <Height>320</Height>
             </MinSize>
             <MaxSize>
-              <Width>650</Width>
-              <Height>980</Height>
+              <Width>920</Width>
+              <Height>1600</Height>
             </MaxSize>
           </Geometry>
           <Icons>
