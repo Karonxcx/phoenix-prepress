@@ -10,6 +10,7 @@ Conçu par **AMRANI Hani** — Gratuit & Illimité.
 
 ### Diagnostic & Interface
 - **Diagnostic du document actif** : nom du fichier, nombre de plans de travail et mode colorimétrique (`CMJN` / `RVB`).
+- **Interface adaptative & compacte** : ajustement automatique de la fenêtre selon la taille de l'écran, redimensionnement souple (`240×320` à `920×1600`), passage automatique en 2 colonnes en mode large et blocs repliables mémorisés.
 - **Thème Sombre / Clair** mémorisé localement.
 - **4 presets rapides** en un clic :
   - **Complet** : préparation complète + fichier maître (`_imp`) + export PDF individuel par plan.
