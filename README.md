@@ -31,3 +31,12 @@ Build and validate the Windows installer and macOS archive with the platform-spe
 ## Developer
 
 **Karonxcx** — [GitHub profile](https://github.com/Karonxcx).
+
+
+## Languages
+
+The extension uses the CEP `All` locale setting. Project documentation, repository presentation and release notes are maintained in English; this does not remove or restrict multilingual text handled by Illustrator documents.
+
+## Licensing
+
+The original Phoenix Prepress source is released under the [MIT License](LICENSE). Adobe Illustrator, Adobe CEP and related Adobe trademarks and software are proprietary products of Adobe and are not included in this project's MIT grant. Users must hold their own valid Adobe software licenses.
