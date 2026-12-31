@@ -7,12 +7,12 @@
 QUICK INSTALLATION (RECOMMENDED)
 --------------------------------
 1. Extract the Phoenix_Prepress_Setup_Mac.zip archive.
-2. Right-click "Install Phoenix Prepress.command" and choose
+2. Right-click "install-phoenix-prepress.command" and choose
    "Open". Confirm "Open" if macOS displays a Gatekeeper warning.
    - Terminal alternative:
      cd /path/to/Phoenix_Prepress_Mac
      xattr -dr com.apple.quarantine .
-     ./"Install Phoenix Prepress.command"
+     ./"install-phoenix-prepress.command"
 3. Quit Adobe Illustrator completely (Cmd + Q), then restart it.
 4. Open the panel:
    Window > Extensions (Legacy) > Phoenix Prepress
@@ -20,11 +20,11 @@ QUICK INSTALLATION (RECOMMENDED)
 INSTALL FOR ALL USERS (OPTIONAL)
 --------------------------------
 Run in Terminal:
-  ./"Install Phoenix Prepress.command" --system
+  ./"install-phoenix-prepress.command" --system
 
 UNINSTALLATION
 --------------
-Right-click "Uninstall Phoenix Prepress.command" and choose "Open".
+Right-click "uninstall-phoenix-prepress.command" and choose "Open".
 
 COMPATIBILITY
 -------------
