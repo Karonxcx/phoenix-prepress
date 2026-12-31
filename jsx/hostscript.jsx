@@ -555,7 +555,7 @@ function PHX_runJob(encodedParams) {
                         if (exportedABFile && exportedABFile.exists) {
                             var destAI = new File(dossierAI.fsName + "/" + finalNames[idxA] + ".ai");
                             if (destAI.exists) throw new Error("File already exists: " + destAI.fsName);
-                            if (!exportedABFile.copy(destAI.fsName)) throw new Error("Copie AI impossible : " + destAI.fsName);
+                            if (!exportedABFile.copy(destAI.fsName)) throw new Error("Unable to copy AI file: " + destAI.fsName);
                             createdExports.push(destAI.fsName);
                             aiCount++;
                         }
