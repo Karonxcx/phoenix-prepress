@@ -19,7 +19,7 @@ Phoenix Prepress is an Adobe Illustrator CEP extension for prepress automation, 
 Download the Windows installer or macOS ZIP from [GitHub Releases](https://github.com/Karonxcx/phoenix-prepress/releases/latest), run the included installer and restart Illustrator. Open **Window → Extensions (Legacy) → Phoenix Prepress**.
 
 ## Build and validation
-GitHub Actions builds the Windows installer and macOS archive on pushes and pull requests. Release assets are built separately from version tags or a manual release workflow.
+Build and validate the Windows installer and macOS archive with the platform-specific scripts in `windows/` and `macos/`. Test release packages on their target operating systems before publication.
 
 ## Repository layout
 - `CSXS/`: CEP extension manifest.
