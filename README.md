@@ -26,3 +26,8 @@ GitHub Actions builds the Windows installer and macOS archive on pushes and pull
 - `jsx/`: Illustrator ExtendScript host integration (ES3-compatible).
 - `macos/`, `windows/`: platform installers.
 - `icons/`: panel icons.
+
+
+## Developer
+
+**Karonxcx** — [GitHub profile](https://github.com/Karonxcx).
