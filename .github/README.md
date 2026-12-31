@@ -1,27 +1,33 @@
-Phoenix Prepress 3.0.0
+# Phoenix Prepress 3.0.0
+
 Phoenix Prepress is an Adobe Illustrator CEP extension for prepress automation, selective vectorization and multi-artboard export.
 
-Features
-Document diagnostics: filename, artboard count and color mode.
-Cleanup of hidden layers, locked objects, linked images, isolated points and empty text.
-Selective outlining of text and paths, plus appearance expansion.
-PDF preset selection, custom bleed, crop marks and registration marks.
-Global editable master output and per-artboard PDF/AI export.
-Naming templates, range selection, duplicate protection and optional preservation of the source document.
-Compatibility
-Adobe Illustrator CC 2018 or later (Illustrator 22.0+).
-CEP runtime 9.0+.
-Windows and macOS (Intel and Apple Silicon).
-Installation
-Download the Windows installer or macOS ZIP from GitHub Releases, run the included installer and restart Illustrator. Open Window → Extensions (Legacy) → Phoenix Prepress.
+## Features
+- Document diagnostics: filename, artboard count and color mode.
+- Cleanup of hidden layers, locked objects, linked images, isolated points and empty text.
+- Selective outlining of text and paths, plus appearance expansion.
+- PDF preset selection, custom bleed, crop marks and registration marks.
+- Global editable master output and per-artboard PDF/AI export.
+- Naming templates, range selection, duplicate protection and optional preservation of the source document.
 
-Build and validation
+## Compatibility
+- Adobe Illustrator CC 2018 or later (Illustrator 22.0+).
+- CEP runtime 9.0+.
+- Windows and macOS (Intel and Apple Silicon).
+
+## Installation
+Download the Windows installer or macOS ZIP from [GitHub Releases](https://github.com/Karonxcx/phoenix-prepress/releases/latest), run the included installer and restart Illustrator. Open **Window → Extensions (Legacy) → Phoenix Prepress**.
+
+## Build and validation
 GitHub Actions builds the Windows installer and macOS archive on pushes and pull requests. Release assets are built separately from version tags or a manual release workflow.
 
-Repository layout
-CSXS/: CEP extension manifest.
-jsx/: Illustrator ExtendScript host integration (ES3-compatible).
-macos/, windows/: platform installers.
-icons/: panel icons.
-Developer
-Karonxcx — GitHub profile.
+## Repository layout
+- `CSXS/`: CEP extension manifest.
+- `jsx/`: Illustrator ExtendScript host integration (ES3-compatible).
+- `macos/`, `windows/`: platform installers.
+- `icons/`: panel icons.
+
+
+## Developer
+
+**Karonxcx** — [GitHub profile](https://github.com/Karonxcx).
