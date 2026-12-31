@@ -1,6 +1,6 @@
 ﻿/* ============================================================================
  *  PHOENIX PREPRESS v3.0 (Extension Adobe Illustrator)
- *  Suppression Calques Masques | Vectorisation Selective | Fonds Perdus | PDF & AI
+ *  Hidden Layer Cleanup | Selective Outlining | Bleed | PDF & AI
  *  Concu par AMRANI Hani — Gratuit & Illimite
  * ============================================================================ */
 
@@ -95,7 +95,7 @@ function PHX_getState() {
             docInfo.name = doc.name;
             docInfo.artboards = doc.artboards.length;
             docInfo.isCMYK = (doc.documentColorSpace === DocumentColorSpace.CMYK);
-            docInfo.colorSpace = docInfo.isCMYK ? "CMJN" : "RVB";
+            docInfo.colorSpace = docInfo.isCMYK ? "CMYK" : "RGB";
 
             var fOrig = null;
             try {
@@ -119,7 +119,7 @@ function PHX_getState() {
             }
         } catch (e) {}
         if (pdfPresets.length === 0) {
-            pdfPresets = ["[Qualit\u00E9 sup\u00E9rieure]", "[High Quality Print]"];
+            pdfPresets = ["[High Quality Print]", "[High Quality Print]"];
         }
 
         return phxJsonStringify({
@@ -137,7 +137,7 @@ function PHX_getState() {
 // =========================================================================
 function PHX_runJob(encodedParams) {
     if (app.documents.length === 0) {
-        return phxJsonStringify({ ok: false, error: "Veuillez ouvrir un document Illustrator avant de lancer le traitement." });
+        return phxJsonStringify({ ok: false, error: "Open an Illustrator document before starting the process." });
     }
 
     var doc = app.activeDocument;
@@ -149,14 +149,14 @@ function PHX_runJob(encodedParams) {
     } catch (e) {}
 
     if (!fichierOriginal || !fichierOriginal.exists) {
-        return phxJsonStringify({ ok: false, error: "Veuillez d'abord enregistrer votre fichier Illustrator (.ai) sur votre ordinateur." });
+        return phxJsonStringify({ ok: false, error: "Save your Illustrator (.ai) file to your computer before starting." });
     }
 
     var opt = phxParseParams(encodedParams);
     function isTrue(k) { return opt[k] === "1" || opt[k] === "true"; }
 
     if (!doc.saved) {
-        var saveNow = confirm("Votre document contient des modifications non enregistrees.\nVoulez-vous enregistrer l'original avant de lancer le traitement ?");
+        var saveNow = confirm("Your document has unsaved changes.\nWould you like to save the original before processing?");
         if (saveNow) {
             doc.save();
         }
@@ -245,7 +245,7 @@ function PHX_runJob(encodedParams) {
             if (!match) throw new Error("Plage invalide. Exemple : 1-3, 5.");
             var start = Number(match[1]), end = match[2] ? Number(match[2]) : start;
             if (start < 1 || end < 1 || start > maxAB || end > maxAB)
-                throw new Error("La plage dépasse les plans du document.");
+                throw new Error("The selected range exceeds the document artboards.");
             for (var k = Math.min(start, end); k <= Math.max(start, end); k++) {
                 if (!seen["$" + k]) { seen["$" + k] = true; indices.push(k - 1); }
             }
@@ -291,7 +291,7 @@ function PHX_runJob(encodedParams) {
         if (isTrue("exportAB") && opt.rangeMode === "custom")
             validatedRange = parseArtboardRange(opt.abRange, nbPlans);
         if (bleedModeIdx === 1 && (!isFinite(forcedBleedMM) || forcedBleedMM < 0 || forcedBleedMM > 100))
-            throw new Error("Le fond perdu doit être compris entre 0 et 100 mm.");
+            throw new Error("Bleed must be between 0 and 100 mm.");
         // A. Suppression calques masques
         if (isTrue("deleteHidden")) {
             etape = "Suppression des calques masques";
@@ -401,7 +401,7 @@ function PHX_runJob(encodedParams) {
         // H. Fichier Maitre (_imp)
         var fichierMaitreAI = null;
         if (isTrue("saveMaster") && (isTrue("masterAI") || isTrue("masterPDF"))) {
-            etape = "Enregistrement du Fichier Maitre";
+            etape = "Saving master file";
             var suffixe       = nettoyerNomFichier(opt.masterSuffix || "_imp");
             var nomBaseMaitre = nettoyerNomFichier(nomBaseDoc) + suffixe;
 
@@ -409,17 +409,17 @@ function PHX_runJob(encodedParams) {
                 var nomMaitreAI = nomBaseMaitre + extensionDoc;
                 fichierMaitreAI = new File(dossierParent.fsName + "/" + nomMaitreAI);
                 if (extensionDoc === ".eps") {
-                    if (fichierMaitreAI.exists) throw new Error("Fichier déjà présent : " + fichierMaitreAI.fsName);
+                    if (fichierMaitreAI.exists) throw new Error("File already exists: " + fichierMaitreAI.fsName);
                     doc.saveAs(fichierMaitreAI, new EPSSaveOptions());
                 } else {
                     var masterAIOpts = new IllustratorSaveOptions();
                     masterAIOpts.saveMultipleArtboards = false;
-                    if (fichierMaitreAI.exists) throw new Error("Fichier déjà présent : " + fichierMaitreAI.fsName);
+                    if (fichierMaitreAI.exists) throw new Error("File already exists: " + fichierMaitreAI.fsName);
                     doc.saveAs(fichierMaitreAI, masterAIOpts);
                 }
                 createdExports.push(fichierMaitreAI.fsName);
                 didSaveAs = true;
-                logs.push("- Fichier maitre : " + nomMaitreAI);
+                logs.push("- Master file: " + nomMaitreAI);
             }
 
             if (isTrue("masterPDF")) {
@@ -427,7 +427,7 @@ function PHX_runJob(encodedParams) {
                 var nomMaitrePDF     = nomBaseMaitre + ".pdf";
                 var fichierMaitrePDF = new File(dossierParent.fsName + "/" + nomMaitrePDF);
                 var optsMasterPDF    = creerOptionsPDF(isTrue("masterEdit"));
-                if (fichierMaitrePDF.exists) throw new Error("Fichier déjà présent : " + fichierMaitrePDF.fsName);
+                if (fichierMaitrePDF.exists) throw new Error("File already exists: " + fichierMaitrePDF.fsName);
                 doc.saveAs(fichierMaitrePDF, optsMasterPDF);
                 createdExports.push(fichierMaitrePDF.fsName);
                 didSaveAs = true;
@@ -446,7 +446,7 @@ function PHX_runJob(encodedParams) {
             }
 
             dossierExportAB = new Folder(dossierParent.fsName + "/" + nomDossierPrint);
-            if (!dossierExportAB.exists && !dossierExportAB.create()) throw new Error("Impossible de créer le dossier d’export.");
+            if (!dossierExportAB.exists && !dossierExportAB.create()) throw new Error("Unable to create the export folder.");
 
             var dossierPDF = dossierExportAB;
             var dossierAI  = dossierExportAB;
@@ -455,8 +455,8 @@ function PHX_runJob(encodedParams) {
             if (splitFolders) {
                 dossierPDF = new Folder(dossierExportAB.fsName + "/PDF");
                 dossierAI  = new Folder(dossierExportAB.fsName + "/AI");
-                if (!dossierPDF.exists && !dossierPDF.create()) throw new Error("Impossible de créer le dossier PDF.");
-                if (!dossierAI.exists && !dossierAI.create()) throw new Error("Impossible de créer le dossier AI.");
+                if (!dossierPDF.exists && !dossierPDF.create()) throw new Error("Unable to create the PDF folder.");
+                if (!dossierAI.exists && !dossierAI.create()) throw new Error("Unable to create the AI folder.");
             }
 
             var abIndices = [];
@@ -504,7 +504,7 @@ function PHX_runJob(encodedParams) {
                 for (var idxP = 0; idxP < abIndices.length; idxP++) {
                     optsABPDF.artboardRange = (abIndices[idxP] + 1).toString();
                     var destPDF = new File(dossierPDF.fsName + "/" + finalNames[idxP] + ".pdf");
-                    if (destPDF.exists) throw new Error("Fichier déjà présent : " + destPDF.fsName);
+                    if (destPDF.exists) throw new Error("File already exists: " + destPDF.fsName);
                     doc.saveAs(destPDF, optsABPDF);
                     createdExports.push(destPDF.fsName);
                     didSaveAs = true;
@@ -524,14 +524,14 @@ function PHX_runJob(encodedParams) {
                 if (nbPlans === 1) {
                     optsABAI.saveMultipleArtboards = false;
                     var destSingleAI = new File(dossierAI.fsName + "/" + finalNames[0] + ".ai");
-                    if (destSingleAI.exists) throw new Error("Fichier déjà présent : " + destSingleAI.fsName);
+                    if (destSingleAI.exists) throw new Error("File already exists: " + destSingleAI.fsName);
                     doc.saveAs(destSingleAI, optsABAI);
                     createdExports.push(destSingleAI.fsName);
                     didSaveAs = true;
                     aiCount++;
                 } else {
                     tmpFolderToClean = new Folder(dossierAI.fsName + "/_tmp_ai_" + (new Date().getTime()));
-                    if (tmpFolderToClean.exists || !tmpFolderToClean.create()) throw new Error("Impossible de créer le dossier temporaire.");
+                    if (tmpFolderToClean.exists || !tmpFolderToClean.create()) throw new Error("Unable to create the temporary folder.");
                     tmpCreated = true;
                     optsABAI.saveMultipleArtboards = true;
                     for (var idxA = 0; idxA < abIndices.length; idxA++) {
@@ -546,15 +546,15 @@ function PHX_runJob(encodedParams) {
                         var exportedABFile = null;
                         for (var f = 0; f < tmpFiles.length; f++) {
                             if (tmpFiles[f].name !== tmpMasterName && tmpFiles[f].name.indexOf(tmpStem) === 0) {
-                                if (exportedABFile) throw new Error("Plusieurs AI générés pour un seul plan.");
+                                if (exportedABFile) throw new Error("Multiple AI files were generated for a single artboard.");
                                 exportedABFile = tmpFiles[f];
                             }
                         }
                         if (!exportedABFile && tmpMasterFile.exists) exportedABFile = tmpMasterFile;
-                        if (!exportedABFile || !exportedABFile.exists) throw new Error("Aucun AI généré pour le plan " + (abIndices[idxA] + 1));
+                        if (!exportedABFile || !exportedABFile.exists) throw new Error("No AI file was generated for artboard " + (abIndices[idxA] + 1));
                         if (exportedABFile && exportedABFile.exists) {
                             var destAI = new File(dossierAI.fsName + "/" + finalNames[idxA] + ".ai");
-                            if (destAI.exists) throw new Error("Fichier déjà présent : " + destAI.fsName);
+                            if (destAI.exists) throw new Error("File already exists: " + destAI.fsName);
                             if (!exportedABFile.copy(destAI.fsName)) throw new Error("Copie AI impossible : " + destAI.fsName);
                             createdExports.push(destAI.fsName);
                             aiCount++;
@@ -624,7 +624,7 @@ function PHX_runJob(encodedParams) {
         return phxJsonStringify({
             ok: false,
             error: "Erreur a l'etape [" + etape + "] : " + e.message + " (Ligne " + e.line + ")" +
-                (createdExports.length ? "\nExports déjà créés :\n" + createdExports.join("\n") : "")
+                (createdExports.length ? "\nExports already created:\n" + createdExports.join("\n") : "")
         });
     } finally {
         if (tmpCreated && tmpFolderToClean && tmpFolderToClean.exists) {
