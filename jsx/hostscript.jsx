@@ -1,11 +1,11 @@
 ﻿/* ============================================================================
- *  PHOENIX PREPRESS v3.0 (Extension Adobe Illustrator)
+ *  PHOENIX PREPRESS v3.0 (Adobe Illustrator Extension)
  *  Hidden Layer Cleanup | Selective Outlining | Bleed | PDF & AI
- *  Concu par AMRANI Hani — Gratuit & Illimite
+ *  Developed by Karonxcx — Free to use
  * ============================================================================ */
 
 // =========================================================================
-// 1. UTILITAIRES JSON & PARAMETRES ES3
+// 1. JSON UTILITIES & ES3 SETTINGS
 // =========================================================================
 function phxJsonEscape(s) {
     var out = "";
@@ -74,7 +74,7 @@ function phxParseParams(str) {
 }
 
 // =========================================================================
-// 2. API EXPOSEE AU PANNEAU HTML (CEP)
+// 2. API EXPOSED TO THE HTML PANEL (CEP)
 // =========================================================================
 function PHX_getState() {
     try {
@@ -133,7 +133,7 @@ function PHX_getState() {
 }
 
 // =========================================================================
-// 3. MOTEUR D'EXECUTION PHOENIX PREPRESS
+// 3. PHOENIX PREPRESS EXECUTION ENGINE
 // =========================================================================
 function PHX_runJob(encodedParams) {
     if (app.documents.length === 0) {
@@ -141,14 +141,14 @@ function PHX_runJob(encodedParams) {
     }
 
     var doc = app.activeDocument;
-    var fichierOriginal = null;
+    var originalFile = null;
     try {
         if (doc.path && doc.path != "") {
-            fichierOriginal = doc.fullName;
+            originalFile = doc.fullName;
         }
     } catch (e) {}
 
-    if (!fichierOriginal || !fichierOriginal.exists) {
+    if (!originalFile || !originalFile.exists) {
         return phxJsonStringify({ ok: false, error: "Save your Illustrator (.ai) file to your computer before starting." });
     }
 
@@ -165,8 +165,8 @@ function PHX_runJob(encodedParams) {
     var originalInteraction = app.userInteractionLevel;
     app.userInteractionLevel = UserInteractionLevel.DONTDISPLAYALERTS;
 
-    var dossierParent = fichierOriginal.parent;
-    var nomComplet    = fichierOriginal.name;
+    var dossierParent = originalFile.parent;
+    var nomComplet    = originalFile.name;
     var dernierPoint  = nomComplet.lastIndexOf(".");
     var nomBaseDoc    = (dernierPoint !== -1) ? nomComplet.substring(0, dernierPoint) : nomComplet;
     var extensionDoc  = (dernierPoint !== -1) ? nomComplet.substring(dernierPoint).toLowerCase() : ".ai";
@@ -576,13 +576,13 @@ function PHX_runJob(encodedParams) {
         
         if (isTrue("restoreOriginal")) {
             doc.close(SaveOptions.DONOTSAVECHANGES);
-            app.open(fichierOriginal);
+            app.open(originalFile);
         } else if (fichierMaitreAI && fichierMaitreAI.exists) {
             doc.close(SaveOptions.DONOTSAVECHANGES);
             app.open(fichierMaitreAI);
         } else if (didSaveAs) {
             doc.close(SaveOptions.DONOTSAVECHANGES);
-            app.open(fichierOriginal);
+            app.open(originalFile);
         }
 
         if (tmpCreated && tmpFolderToClean && tmpFolderToClean.exists) {
