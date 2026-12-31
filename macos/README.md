@@ -1,10 +1,10 @@
-# Macos
+# macOS
 
-This directory contains macOS installation and removal scripts and the macOS installation guide.
+This directory contains the macOS installation and removal scripts and the installation guide.
 
 ## Contents
-- `Desinstaller Phoenix Prepress.command`
-- `Installer Phoenix Prepress.command`
-- `LISEZ-MOI_MAC.txt`
+- `Desinstaller Phoenix Prepress.command` — removes the user or system-wide installation.
+- `Installer Phoenix Prepress.command` — installs the CEP extension and enables CEP debug mode.
+- `INSTALL_MACOS.txt` — installation, compatibility and removal instructions.
 
-For project overview, installation and build instructions, see the [main README](../../README.md).
+For the project overview, installation and build instructions, see the [main README](../../README.md).
