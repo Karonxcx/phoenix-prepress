@@ -1,9 +1,9 @@
 ; Phoenix Prepress v3.0.0 - Inno Setup Script (Windows)
-; Concu par AMRANI Hani
+; Developed by Karonxcx
 
 #define AppName "Phoenix Prepress"
 #define AppVersion "3.0.0"
-#define AppPublisher "AMRANI Hani"
+#define AppPublisher "Karonxcx"
 #define ExtId "com.amranihani.phoenixprepress"
 
 [Setup]
@@ -29,7 +29,6 @@ VersionInfoCompany={#AppPublisher}
 VersionInfoDescription={#AppName} Setup
 
 [Languages]
-Name: "french"; MessagesFile: "compiler:Languages\French.isl"
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Files]
