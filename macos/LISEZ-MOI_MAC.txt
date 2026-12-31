@@ -1,33 +1,32 @@
 ============================================================
-  PHOENIX PREPRESS v3.0.0 — Installation macOS
-  Extension CEP pour Adobe Illustrator (Apple Silicon & Intel)
-  Concu par AMRANI Hani — Gratuit & Illimite
+  PHOENIX PREPRESS v3.0.0 — macOS Installation
+  Adobe Illustrator CEP Extension (Apple Silicon & Intel)
+  Developed by Karonxcx — Free to use
 ============================================================
 
-INSTALLATION RAPIDE (RECOMMANDEE)
----------------------------------
-1. Decompressez l'archive Phoenix_Prepress_Setup_Mac.zip.
-2. Faites un clic droit sur "Installer Phoenix Prepress.command"
-   puis cliquez sur "Ouvrir" (et confirmez "Ouvrir" si macOS affiche
-   un avertissement de securite Gatekeeper).
-   - Alternative via Terminal :
-     cd /chemin/vers/Phoenix_Prepress_Mac
+QUICK INSTALLATION (RECOMMENDED)
+--------------------------------
+1. Extract the Phoenix_Prepress_Setup_Mac.zip archive.
+2. Right-click "Install Phoenix Prepress.command" and choose
+   "Open". Confirm "Open" if macOS displays a Gatekeeper warning.
+   - Terminal alternative:
+     cd /path/to/Phoenix_Prepress_Mac
      xattr -dr com.apple.quarantine .
-     ./"Installer Phoenix Prepress.command"
-3. Quittez completement Adobe Illustrator (Cmd + Q) puis relancez-le.
-4. Ouvrez le panneau :
-   Fenetre > Extensions (heritagees) > Phoenix Prepress
+     ./"Install Phoenix Prepress.command"
+3. Quit Adobe Illustrator completely (Cmd + Q), then restart it.
+4. Open the panel:
+   Window > Extensions (Legacy) > Phoenix Prepress
 
-INSTALLATION POUR TOUS LES UTILISATEURS (OPTIONNEL)
----------------------------------------------------
-Lancez dans le Terminal :
-  ./"Installer Phoenix Prepress.command" --system
+INSTALL FOR ALL USERS (OPTIONAL)
+--------------------------------
+Run in Terminal:
+  ./"Install Phoenix Prepress.command" --system
 
-DESINSTALLATION
----------------
-Faites un clic droit > Ouvrir sur "Desinstaller Phoenix Prepress.command".
+UNINSTALLATION
+--------------
+Right-click "Uninstall Phoenix Prepress.command" and choose "Open".
 
-COMPATIBILITE
+COMPATIBILITY
 -------------
-- macOS (Apple Silicon M1/M2/M3/M4 et Intel)
-- Adobe Illustrator CC 2018 et superieur (v22.0+, CSXS 9.0+)
+- macOS (Apple Silicon M1/M2/M3/M4 and Intel)
+- Adobe Illustrator CC 2018 or later (v22.0+, CSXS 9.0+)
