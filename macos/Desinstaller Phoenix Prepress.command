@@ -8,7 +8,7 @@ USER_DIR="$HOME/Library/Application Support/Adobe/CEP/extensions/$EXT_ID"
 SYS_DIR="/Library/Application Support/Adobe/CEP/extensions/$EXT_ID"
 
 echo "============================================================"
-echo "  $APP_NAME - Desinstallation macOS"
+echo "  $APP_NAME - macOS Uninstallation"
 echo "============================================================"
 echo ""
 
@@ -16,24 +16,24 @@ REMOVED=0
 
 if [ -d "$USER_DIR" ]; then
   rm -rf "$USER_DIR"
-  echo "Supprime (utilisateur) : $USER_DIR"
+  echo "Removed (user): $USER_DIR"
   REMOVED=1
 fi
 
 if [ -d "$SYS_DIR" ]; then
-  echo "Installation systeme detectee : $SYS_DIR"
+  echo "System-wide installation found: $SYS_DIR"
   sudo rm -rf "$SYS_DIR"
-  echo "Supprime (systeme)     : $SYS_DIR"
+  echo "Removed (system-wide): $SYS_DIR"
   REMOVED=1
 fi
 
 if [ "$REMOVED" -eq 0 ]; then
-  echo "Aucune installation de $APP_NAME n'a ete trouvee."
+  echo "No installation of $APP_NAME was found."
 else
   echo ""
-  echo "$APP_NAME a ete desinstalle avec succes."
-  echo "Redemarrez Adobe Illustrator pour appliquer le changement."
+  echo "$APP_NAME was successfully uninstalled."
+  echo "Restart Adobe Illustrator to apply the change."
 fi
 
 echo ""
-[ -t 0 ] && read -r -p "Appuyez sur Entree pour fermer cette fenetre..."
+[ -t 0 ] && read -r -p "Press Enter to close this window..."
