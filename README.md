@@ -4,9 +4,9 @@
 
 <h1 align="center">Phoenix Prepress 3.0.0</h1>
 
-<p align="center"><strong>Extension de prépresse pour Adobe Illustrator</strong></p>
+<p align="center"><strong>Prepress extension for Adobe Illustrator</strong></p>
 
-<p align="center"><code>Windows / macOS</code> &nbsp;·&nbsp; <code>MIT</code> &nbsp;·&nbsp; <a href="https://github.com/Karonxcx/phoenix-prepress/releases">Releases</a></p>
+<p align="center"><code>Windows · macOS</code> &nbsp;·&nbsp; <code>MIT</code> &nbsp;·&nbsp; <a href="https://github.com/Karonxcx/phoenix-prepress/releases">Releases</a></p>
 
 ---
 
