@@ -58,3 +58,7 @@ The extension uses the CEP `All` locale setting. Project documentation, reposito
 ## Licensing
 
 The original Phoenix Prepress source is released under the [MIT License](LICENSE). Adobe Illustrator, Adobe CEP and related Adobe trademarks and software are proprietary products of Adobe and are not included in this project's MIT grant. Users must hold their own valid Adobe software licenses.
+
+## Contributing and project guide
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for reporting issues and submitting changes, and the [project guide](docs/PROJECT_GUIDE.md) for usage and development notes.
