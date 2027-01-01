@@ -10,6 +10,14 @@
 
 ---
 
+## Interface preview
+
+<p align="center">
+  <img src="docs/screenshots/panel-preview.png" alt="Phoenix Prepress panel rendered in a browser without the Illustrator host" width="640" />
+</p>
+
+*Browser preview of the panel UI. Illustrator is not connected in this preview.*
+
 Phoenix Prepress is an Adobe Illustrator CEP extension for prepress automation, selective vectorization and multi-artboard export.
 
 ## Features
